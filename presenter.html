@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presenter Mode & Teleprompter — Multi-PP Regulasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell" id="app-root-shell">
+    <header class="title-band" style="position: relative;">
+      <div class="brand-block" style="min-width: 0; width: 100%;">
+        <a href="index.html" class="band-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 13px; flex-shrink: 0;" title="Kembali ke Beranda">← Beranda</a>
+        <h1 class="brand-title" id="app-main-title" style="font-size: 0.95rem; line-height: 1.2; margin: 0; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Memuat Regulasi...</h1>
+      </div>
+      <div class="toolbar-controls" style="display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: max-content;">
+        <div class="timer-box" style="padding: 0 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; font-family: monospace; font-size: 13px; height: 28px; display: flex; align-items: center; color: #fff;">
+          <span id="timer-display">00:00</span>
+        </div>
+        <button type="button" class="band-btn" id="btn-timer-toggle" onclick="toggleTimer()" style="height: 28px; line-height: 1; padding: 0 10px; font-size: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 4px; cursor: pointer;">Timer</button>
+        <button type="button" class="band-btn" onclick="toggleCheatSheet()" style="height: 28px; line-height: 1; padding: 0 10px; font-size: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 4px; cursor: pointer;">Rangkuman (R)</button>
+        <button type="button" class="band-btn" onclick="toggleGlossary()" style="height: 28px; line-height: 1; padding: 0 10px; font-size: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 4px; cursor: pointer;">Kamus (S)</button>
+        <button type="button" class="band-btn" onclick="adjustFontSize(1)" title="Perbesar Teks" style="height: 28px; width: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 14px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 4px; cursor: pointer;">+</button>
+        <button type="button" class="band-btn" onclick="adjustFontSize(-1)" title="Perkecil Teks" style="height: 28px; width: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 14px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 4px; cursor: pointer;">-</button>
+      </div>
+      <!-- Animated Progress Bar -->
+      <div id="slide-progress-bar" style="position: absolute; bottom: 0; left: 0; height: 3px; background: var(--secondary); width: 0%; transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+    </header>
+
+    <!-- Main Split Stage -->
+    <main class="presenter-stage">
+      <!-- Left Pane: Slide Preview -->
+      <section class="slide-pane" id="slide-pane-root" aria-label="Layar Slide Presentasi">
+        <div class="pane-header" style="padding: 6px 12px;">
+          <div class="pane-header-actions">
+            <span class="pane-kicker" id="slide-counter" style="font-size: 11px;">SLIDE 01 / 17</span>
+            <span class="pane-kicker" id="slide-pasal-badge" style="color: var(--secondary); font-size: 11px;">Pasal</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleFullscreen()" title="Fullscreen Slide">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="slide-body" id="slide-visual-container" style="padding: 0.5rem; background: #eef2f6;">
+          <!-- Slide Image Injected Here -->
+        </div>
+      </section>
+
+      <!-- Right Pane: Teleprompter Script -->
+      <section class="prompter-pane" aria-label="Naskah Teleprompter">
+        <div class="pane-header" style="padding: 6px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="pane-kicker" style="font-size: 11px;">Teleprompter</span>
+            <span id="prompter-duration" style="font-size: 10px; color: var(--on-surface-variant); background: #e2e8f0; padding: 1px 5px; border-radius: 4px;">Estimasi: ~1 mnt</span>
+          </div>
+          <div class="pane-header-actions" style="display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;">
+            <div style="display: inline-flex; background: #e2e8f0; border-radius: 4px; padding: 2px;">
+              <button type="button" class="band-btn" id="btn-mode-full" style="color:var(--on-surface); border:none; padding: 2px 6px; font-size: 11px;" onclick="setNoteMode('full')" aria-pressed="true">Lengkap</button>
+              <button type="button" class="band-btn" id="btn-mode-brief" style="color:var(--on-surface); border:none; padding: 2px 6px; font-size: 11px;" onclick="setNoteMode('brief')" aria-pressed="false">Ringkas</button>
+            </div>
+            <button type="button" class="band-btn" id="btn-auto-scroll" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleAutoScroll()" aria-pressed="false">Auto-Scroll</button>
+            <button type="button" class="band-btn" id="btn-note-toggle" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleSlideNote()" title="Catatan Pribadi Slide Ini">
+              Catatan <span id="note-btn-dot" style="display:none; width:6px; height:6px; background:#eab308; border-radius:50%; display:inline-block; margin-left:2px;"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="prompter-body" id="prompter-scroll-area">
+          <div id="prompter-script-area">
+            <!-- Script / Bullets Injected Here -->
+          </div>
+          <div id="prompter-precision-box" style="margin-top: 2rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--outline-variant); border-radius: 6px; font-size: 13px;">
+            <!-- Precision Note -->
+          </div>
+          <div style="margin-top: 1.5rem; padding: 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; font-size: 13px; color: #166534;">
+            <strong>Jembatan Transisi:</strong> <span id="prompter-bridge-text">...</span>
+          </div>
+        </div>
+
+        <!-- Slide Note Drawer -->
+        <div id="slide-note-drawer" style="display: none; background: #fefce8; border-top: 1px solid #fde047; padding: 1rem; z-index: 10;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="font-size: 12px; color: #854d0e;">Catatan Pribadi untuk Slide Ini</strong>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span id="slide-note-status" style="font-size: 11px; color: #16a34a; display: none;">Tersimpan</span>
+              <button type="button" onclick="clearCurrentSlideNote()" style="background:none; border:none; color:#b45309; font-size: 11px; cursor:pointer;">Hapus</button>
+            </div>
+          </div>
+          <textarea id="slide-note-input" oninput="handleSlideNoteInput(this.value)" placeholder="Tulis catatan presentasi Anda di sini..." style="width: 100%; height: 80px; resize: none; border: 1px solid #eab308; border-radius: 4px; padding: 8px; font-family: inherit; font-size: 13px;"></textarea>
+        </div>
+
+        <div style="padding: 10px 16px; border-top: var(--hairline); background: #fafafa; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--on-surface-variant);">
+          <span id="prompter-words">0 kata</span>
+          <span style="font-size: 11px; color: #64748b;">Stabilo teks aktif (klik & pilih teks) • Tekan <kbd style="background:#e2e8f0; padding:1px 4px; border-radius:3px;">R</kbd> Rangkuman • <kbd style="background:#e2e8f0; padding:1px 4px; border-radius:3px;">S</kbd> Kamus</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Navigation Band -->
+    <footer class="nav-band" aria-label="Navigasi Presentasi">
+      <div class="nav-band-left" style="gap: 8px;">
+        <button type="button" class="nav-btn" id="btn-prev" onclick="prevSlide()" style="padding: 6px 12px; font-size: 12px;">← Prev</button>
+        <button type="button" class="nav-btn" id="btn-next" onclick="nextSlide()" style="padding: 6px 12px; font-size: 12px;">Next →</button>
+        <select id="slide-jump-select" class="jump-select" onchange="jumpToSlideSelect(this.value)" aria-label="Lompat ke Slide" style="height: 30px; font-size: 12px;">
+          <!-- Jump Options Injected Here -->
+        </select>
+      </div>
+
+      <!-- Pip Navigation Strip -->
+      <div class="slide-pip-strip" id="slide-pip-strip" aria-label="Indikator Slide">
+        <!-- Pips Injected Here -->
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cheat Sheet Modal -->
+  <div class="modal-overlay" id="cheat-sheet-modal" onclick="if(event.target===this) toggleCheatSheet()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cheat-sheet-title">Rangkuman Cepat</h2>
+        <button type="button" class="modal-close" onclick="toggleCheatSheet()" title="Tutup (Esc)">&times;</button>
+      </div>
+      <div class="modal-tabs" role="tablist" id="cheat-sheet-tabs">
+        <!-- Tabs Injected Here -->
+      </div>
+      <div class="modal-body" id="cheat-sheet-body">
+        <!-- Content Injected Here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Glossary Modal -->
+  <div class="modal-overlay" id="glossary-modal" onclick="if(event.target===this) toggleGlossary()">
+    <div class="modal-content" style="max-width: 960px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Kamus Singkatan Hukum & Regulasi (A–Z)</h2>
+        <button type="button" class="modal-close" onclick="toggleGlossary()" title="Tutup (Esc)">&times;</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;">
+          <input type="text" id="glossary-search" placeholder="Cari singkatan atau kepanjangan..." class="field-input" style="flex: 1; min-width: 220px; height: 36px; font-size: 13px;" oninput="filterGlossary()">
+          <div id="glossary-letter-filter" style="display: flex; flex-wrap: wrap; gap: 3px;">
+            <!-- Letter filters injected by JS -->
+          </div>
+        </div>
+        <div id="glossary-cards-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; max-height: 55vh; overflow-y: auto; padding-right: 4px;">
+          <!-- Glossary cards injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Data and App Logic -->
+  <script src="data/pp28-2025.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ppKey = urlParams.get('pp') || 'pp28-2025';
+      loadRegulasi(ppKey);
+    });
+  </script>
+</body>
+</html>
