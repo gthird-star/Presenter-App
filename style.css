@@ -380,27 +380,103 @@ mark[style*="background-color"]:hover, span[style*="background-color"]:hover {
   text-align: center;
 }
 
-@media (max-width: 899px) {
-  .presenter-stage {
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  /* index.html */
+  .launcher-grid {
     grid-template-columns: 1fr !important;
-    grid-template-rows: auto 1fr !important;
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+  
+  /* presenter.html layout */
+  .presenter-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    padding: 0 !important;
     overflow-y: auto !important;
-    padding: 0.5rem !important;
   }
-  .slide-body { height: 40vh; }
-  .app-shell {
-    height: 100vh !important;
-    height: 100dvh !important;
+
+  .slide-pane {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    flex: none !important;
   }
+  
+  .slide-body {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .prompter-pane {
+    width: 100% !important;
+    flex: 1 !important;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    min-height: 300px;
+  }
+
+  .prompter-body {
+    font-size: 1.125rem !important;
+    padding: 1rem !important;
+  }
+
+  /* Stabilo Notes: hidden by default on mobile, toggled via button */
+  .notes-pane {
+    display: none;
+    position: fixed;
+    bottom: 60px;
+    left: 10px;
+    right: 10px;
+    top: 60px;
+    z-index: 50;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  }
+  .notes-pane.is-visible-mobile {
+    display: flex !important;
+  }
+  
+  #btn-toggle-notes-mobile {
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  /* Header & Toolbar */
   .title-band {
-    padding: 0.5rem 0.75rem !important;
+    padding: 0.5rem !important;
+    flex-direction: column;
+    align-items: stretch;
   }
-  .brand-kicker { display: none; }
-  .toolbar-controls { gap: 4px !important; }
-  .band-btn { padding: 4px 6px !important; font-size: 11px !important; }
-  .nav-band { padding: 0.5rem 0.75rem !important; flex-wrap: wrap; }
-  .jump-select { max-width: 120px; }
-  .slide-pip-strip { width: 100%; order: 3; }
+  .toolbar-controls {
+    justify-content: center;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .nav-band {
+    padding: 0.75rem 0.5rem !important;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .nav-band-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 14px;
+    flex: 1;
+  }
+  .jump-select {
+    width: 100%;
+    max-width: none;
+    height: 40px;
+  }
 }
 
 .modal-overlay {

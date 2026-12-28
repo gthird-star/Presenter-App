@@ -686,5 +686,23 @@ document.addEventListener('keydown', (e) => {
     toggleCheatSheet();
   } else if (e.key.toLowerCase() === 's') {
     toggleGlossary();
+  } else if (e.key.toLowerCase() === 'm') {
+    const btn = document.getElementById('btn-toggle-notes-mobile');
+    if (btn) btn.click();
   }
 });
+
+// Mobile Notes Toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const btnToggleNotesMobile = document.getElementById('btn-toggle-notes-mobile');
+  if (btnToggleNotesMobile) {
+    btnToggleNotesMobile.addEventListener('click', () => {
+      const notesPane = document.querySelector('.notes-pane');
+      if (notesPane) {
+        notesPane.classList.toggle('is-visible-mobile');
+        btnToggleNotesMobile.setAttribute('aria-pressed', notesPane.classList.contains('is-visible-mobile'));
+      }
+    });
+  }
+});
+
