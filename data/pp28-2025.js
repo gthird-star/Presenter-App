@@ -15,13 +15,11 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 15 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Kita masuk ke bagian penegakan aturan, yaitu <strong>Bab XI tentang Sanksi</strong>, yang mencakup Pasal 353 sampai dengan Pasal 543. Bab ini mengatur sanksi dari dua sisi:</p>
              <ul class="baca-list">
-               <li><strong>BAB XI: Sanksi</strong></li>
-               <li>Sanksi bagi pejabat yang tidak menjalankan PBBR, dan sanksi administratif bagi Pelaku Usaha per sektor.</li>
-               <li><strong>Pasal 353 sampai 543.</strong></li>
+               <li><strong>Pertama:</strong> sanksi bagi pejabat yang tidak menjalankan Perizinan Berusaha Berbasis Risiko (PBBR); dan</li>
+               <li><strong>Kedua:</strong> sanksi administratif bagi Pelaku Usaha per sektor.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Di bab ini ada dua sasaran sanksi: pejabat atau instansi pemerintah yang tidak menjalankan prosedur OSS, serta pelaku usaha per sektor yang melanggar perizinan.</div>
            </div>`
         ],
         briefPoints: [
@@ -29,7 +27,7 @@ window.REGULASI_DATA["pp28-2025"] = {
           `<strong>Fokus:</strong> Kepatuhan prosedur OSS dan penegakan hukum administratif per sektor.`
         ],
         precisionNote: `Bab XI merupakan bab terpanjang dalam PP 28/2025 yang merinci spektrum sanksi secara komprehensif.`,
-        bridge: `Mari kita bedah Pasal 353–354 mengenai akuntabilitas dan sanksi bagi pejabat serta instansi.`
+        bridge: ``
       },
       {
         id: 2,
@@ -41,25 +39,24 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 30 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
                <li>
                  <strong>Pasal 353:</strong>
-                 Menteri, kepala lembaga, gubernur, bupati/wali kota, kepala Administrator KEK, and/or kepala BP KPBPB yang tidak memakai Sistem OSS dikenai <strong>teguran tertulis maksimal 2 kali</strong>.<br>
-                 Jika tetap tidak dilaksanakan, kewenangan diambil alih oleh:
+                 Menteri/kepala lembaga, gubernur, bupati/wali kota, kepala Administrator KEK, maupun kepala BP KPBPB yang tidak memakai Sistem OSS dikenai <strong>teguran tertulis maksimal 2 kali</strong>.
+               </li>
+               <li>
+                 Jika tetap tidak dilaksanakan, kewenangannya diambil alih secara berjenjang:
                  <ul>
-                   <li><strong>Lembaga OSS</strong> atas kewenangan menteri/kepala lembaga, KEK, and KPBPB;</li>
-                   <li><strong>Menteri/kepala lembaga</strong> atas kewenangan gubernur; or</li>
-                   <li><strong>Gubernur</strong> atas kewenangan bupati/wali kota.</li>
+                   <li><strong>Lembaga OSS</strong> mengambil alih kewenangan menteri/kepala lembaga, KEK, dan KPBPB;</li>
+                   <li><strong>Menteri/kepala lembaga</strong> mengambil alih kewenangan gubernur; dan</li>
+                   <li><strong>Gubernur</strong> mengambil alih kewenangan bupati/wali kota.</li>
                  </ul>
                </li>
                <li>
                  <strong>Pasal 354:</strong>
-                 Pejabat yang tidak memberikan pelayanan and/or tidak melakukan pengawasan sesuai PP ini dikenai sanksi sesuai peraturan perundang-undangan (<strong>disiplin kepegawaian/ASN</strong>).
+                 Pejabat yang tidak memberikan pelayanan dan/atau tidak melakukan pengawasan sesuai PP ini dikenai sanksi disiplin kepegawaian atau ASN sesuai peraturan perundang-undangan.
                </li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Ini jadi pengingat langsung buat kita di Administrator KEK supaya seluruh layanan perizinan and pengawasan tetap berjalan lewat Sistem OSS.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Kalau ada dinas daerah yang masih memproses izin usaha secara manual di luar OSS atau sengaja menahan berkas melewati SLA, instansi tersebut bisa ditegur tertulis sampai 2 kali. Jika tetap diabaikan, kewenangannya langsung diambil alih oleh gubernur atau menteri terkait.</div>
            </div>`
         ],
         briefPoints: [
@@ -67,7 +64,7 @@ window.REGULASI_DATA["pp28-2025"] = {
           `<strong>Pasal 354 (Disiplin):</strong> Pejabat yang lalai melayani atau mengawasi dikenai <strong>sanksi disiplin kepegawaian / ASN</strong>.`
         ],
         precisionNote: `Pengambilalihan kewenangan berjenjang memastikan kepatuhan mutlak terhadap arsitektur OSS nasional (Pasal 353).`,
-        bridge: `Selanjutnya, kita tinjau 6 jenis instrumen sanksi administratif bagi Pelaku Usaha di Pasal 355.`
+        bridge: `Mari kita bedah Pasal 353–354 mengenai akuntabilitas dan sanksi bagi pejabat serta instansi.`
       },
       {
         id: 3,
@@ -79,30 +76,23 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 20 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
-             <ul class="baca-list">
-               <li>
-                 <strong>Enam jenis sanksi administratif bagi Pelaku Usaha:</strong>
-                 <ul>
-                   <li><strong>A. Peringatan</strong> — teguran agar pelanggaran segera diperbaiki.</li>
-                   <li><strong>B. Penghentian sementara</strong> — kegiatan usaha dihentikan sementara.</li>
-                   <li><strong>C. Denda administratif</strong> — pembayaran sejumlah uang.</li>
-                   <li><strong>D. Daya paksa polisional</strong> — tindakan paksa oleh aparat.</li>
-                   <li><strong>E. Pencabutan lisensi</strong> — lisensi/sertifikasi/persetujuan dicabut.</li>
-                   <li><strong>F. Pencabutan izin</strong> — persyaratan dasar, PB, and/or PB UMKU dicabut.</li>
-                 </ul>
-               </li>
-               <li>Dikenakan kepada Pelaku Usaha yang melanggar persyaratan dasar, PB, and/or PB UMKU, berdasarkan <strong>tingkat kepatuhan hasil Pengawasan</strong>.</li>
-             </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Poin A sampai F ini adalah *blueprint* utama. Sepuluh slide ke depan tinggal penyesuaian penerapannya per sektor.</div>
+             <p>Untuk Pelaku Usaha yang melanggar persyaratan dasar, PB, dan/atau PB UMKU, Pasal 355 menetapkan <strong>6 jenis sanksi administratif</strong> berdasarkan tingkat kepatuhan hasil pengawasan:</p>
+             <ol class="baca-list">
+               <li>Peringatan, berupa teguran agar pelanggaran segera diperbaiki;</li>
+               <li>Penghentian sementara kegiatan usaha;</li>
+               <li>Denda administratif, berupa pembayaran sejumlah uang;</li>
+               <li>Daya paksa polisional, yaitu tindakan paksa oleh aparat;</li>
+               <li>Pencabutan lisensi, sertifikasi, atau persetujuan; dan/atau</li>
+               <li>Pencabutan izin—baik persyaratan dasar, PB, maupun PB UMKU.</li>
+             </ol>
            </div>`
         ],
         briefPoints: [
-          `<strong>6 Instrumen Sanksi (Pasal 355):</strong> (a) Peringatan, (b) Penghentian sementara, (c) <mark class="highlighted">Denda administratif</mark>, (d) Daya paksa polisional, (e) Pencabutan lisensi, (f) Pencabutan PB/UMKU.`,
+          `<strong>6 Instrumen Sanksi (Pasal 355):</strong> (1) Peringatan, (2) Penghentian sementara, (3) <mark class="highlighted">Denda administratif</mark>, (4) Daya paksa polisional, (5) Pencabutan lisensi, (6) Pencabutan izin.`,
           `<strong>Dasar Hukum:</strong> Berdasarkan <mark class="highlighted">tingkat kepatuhan</mark> hasil pengawasan.`
         ],
-        precisionNote: `Pasal 355 ayat (2) menjadi acuan umum seluruh sanksi administratif sektoral di Bab XI.`,
-        bridge: `Mari masuk ke penerapan sanksi per sektor, dimulai dari Sektor Kelautan dan Perikanan di Pasal 356–362.`
+        precisionNote: `Pasal 355 menjadi acuan umum seluruh sanksi administratif sektoral di Bab XI.`,
+        bridge: `Selanjutnya, kita tinjau 6 jenis instrumen sanksi administratif bagi Pelaku Usaha di Pasal 355.`
       },
       {
         id: 4,
@@ -114,24 +104,21 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Pada Sektor Kelautan dan Perikanan, sanksi dikenakan atas pelanggaran KKPRL, rekomendasi pemanfaatan pulau-pulau kecil (termasuk PMA), PB, dan PB UMKU, baik secara bertahap maupun sekaligus:</p>
              <ul class="baca-list">
-               <li><strong>Pasal 356:</strong> Dikenakan atas pelanggaran KKPRL, rekomendasi pulau kecil (termasuk PMA), PB, and PB UMKU; dapat bertahap or sekaligus.</li>
-               <li><strong>Pasal 357:</strong> Peringatan/teguran tertulis, perintah perbaikan dalam jangka waktu yang wajar.</li>
-               <li><strong>Pasal 358:</strong> Paksaan pemerintah, misalnya penghentian kegiatan, penyegelan, or tindakan lain.</li>
-               <li><strong>Pasal 359–360:</strong> Denda administratif (<strong>dapat tanpa peringatan dulu</strong>), and pembekuan KKPRL/PB/PB UMKU.</li>
-               <li><strong>Pasal 361–362:</strong> Pencabutan KKPRL/PB/PB UMKU oleh Menteri KP, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB.</li>
+               <li><strong>Pasal 357:</strong> Peringatan atau teguran tertulis untuk perbaikan dalam jangka waktu wajar.</li>
+               <li><strong>Pasal 358:</strong> Paksaan pemerintah seperti penghentian kegiatan atau penyegelan.</li>
+               <li><strong>Pasal 359–360:</strong> Denda administratif (dapat dikenakan tanpa peringatan terlebih dahulu) serta pembekuan KKPRL/PB/PB UMKU.</li>
+               <li><strong>Pasal 361–362:</strong> Pencabutan oleh menteri terkait, pemda, kepala Administrator KEK, atau kepala BP KPBPB sesuai kewenangannya.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Ciri khas di sektor ini adalah denda administratif bisa langsung dijatuhkan tanpa menunggu peringatan terlebih dahulu.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Kasus pemagaran laut or reklamasi pesisir tanpa izin KKPRL yang langsung ditindak KKP melalui penyegelan lokasi and denda administratif.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Pasal 356–362 (KP):</strong> KKPRL, rekomendasi pulau kecil, PB, PB UMKU.`,
-          `<strong>Ketentuan Khusus:</strong> <mark class="highlighted">Denda administratif</mark> dapat langsung dijatuhkan tanpa teguran awal (Pasal 359).`
+          `<strong>Ketentuan Khusus:</strong> <mark class="highlighted">Denda administratif</mark> dapat langsung dijatuhkan tanpa teguran awal (Pasal 359–360).`
         ],
         precisionNote: `Ketegasan denda langsung di sektor kelautan melindungi ekosistem pesisir dari kerusakan permanen.`,
-        bridge: `Berlanjut ke sektor Pertanian and Kehutanan pada Pasal 363–368.`
+        bridge: `Mari masuk ke penerapan sanksi per sektor, dimulai dari Sektor Kelautan dan Perikanan di Pasal 356–362.`
       },
       {
         id: 5,
@@ -143,28 +130,20 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 20 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Berikutnya adalah Sektor Pertanian dan Kehutanan:</p>
              <ul class="baca-list">
-               <li>
-                 <strong>Pasal 363–365 (Pertanian):</strong><br>
-                 Peringatan tertulis, denda administratif, penghentian sementara, <strong>penarikan produk dari peredaran</strong>, pencabutan PB and/or PB UMKU, penutupan usaha, and/or daya paksa polisional.
-               </li>
-               <li>
-                 <strong>Pasal 366–368 (Kehutanan):</strong><br>
-                 Teguran tertulis, paksaan pemerintah, <strong>penghentian layanan pemerintah</strong>, denda administratif, pembekuan PB, and/or pencabutan PB.
-               </li>
-               <li>Keduanya dikenakan oleh menteri terkait, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB.</li>
+               <li><strong>Pertanian (Pasal 363–365):</strong> Peringatan tertulis, denda administratif, penghentian sementara, penarikan produk dari peredaran, pencabutan PB/PB UMKU, penutupan usaha, dan/atau daya paksa polisional.</li>
+               <li><strong>Kehutanan (Pasal 366–368):</strong> Teguran tertulis, paksaan pemerintah, penghentian layanan pemerintah, denda administratif, pembekuan PB, dan/atau pencabutan PB.</li>
+               <li>Keduanya dikenakan oleh menteri terkait, pemda, KEK, atau KPBPB sesuai kewenangannya.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Pembedanya, di pertanian ada sanksi penarikan produk dari peredaran, sementara di kehutanan ada penghentian layanan pemerintah.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Di pertanian, peredaran pupuk or pestisida ilegal yang langsung ditarik dari pasaran. Di kehutanan, perusahaan yang membuka lahan di luar batas izin dihentikan akses layanan administrasinya.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Pertanian (Pasal 363–365):</strong> Peringatan, denda, henti sementara, <mark class="highlighted">penarikan produk</mark>, pencabutan PB.`,
           `<strong>Kehutanan (Pasal 366–368):</strong> Teguran, paksaan, <mark class="highlighted">penghentian layanan pemerintah</mark>, denda, pembekuan/pencabutan PB.`
         ],
-        precisionNote: `Sanksi penarikan produk and penghentian layanan memberikan efek jera yang efektif bagi industri hulu.`,
-        bridge: `Selanjutnya, kita cermati sektor ESDM pada Pasal 369–382.`
+        precisionNote: `Sanksi penarikan produk dan penghentian layanan memberikan efek jera yang efektif bagi industri hulu.`,
+        bridge: `Berlanjut ke sektor Pertanian dan Kehutanan pada Pasal 363–368.`
       },
       {
         id: 6,
@@ -176,15 +155,13 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Sektor ESDM terbagi dalam empat subsektor:</p>
              <ul class="baca-list">
-               <li><strong>Pasal 369 (Migas):</strong> Teguran tertulis, penghentian sementara, penghentian usaha, denda, daya paksa polisional, hingga pencabutan PB/PB UMKU.</li>
-               <li><strong>Pasal 370–373 (Ketenagalistrikan):</strong> Pelanggaran PB/PB UMKU termasuk keselamatan ketenagalistrikan; denda administratif melalui mekanisme <strong>PNBP or penerimaan daerah</strong>.</li>
-               <li><strong>Pasal 374–378 (EBTKE):</strong> Panas bumi, bioenergi/biogas, and konservasi energi memiliki rincian sanksi tersendiri.</li>
-               <li><strong>Pasal 379–382 (Geologi & Kewenangan):</strong> Air tanah; dikenakan Menteri ESDM, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB.</li>
+               <li><strong>Migas (Pasal 369):</strong> Teguran tertulis, penghentian sementara, penghentian usaha, denda, daya paksa polisional, hingga pencabutan PB/PB UMKU.</li>
+               <li><strong>Ketenagalistrikan (Pasal 370–373):</strong> Pelanggaran PB/PB UMKU (termasuk keselamatan ketenagalistrikan) dikenai denda administratif melalui mekanisme PNBP atau penerimaan daerah.</li>
+               <li><strong>EBTKE (Pasal 374–378):</strong> Subsektor energi baru, terbarukan, dan konservasi energi (panas bumi, bioenergi/biogas, konservasi energi) memiliki rincian sanksi tersendiri.</li>
+               <li><strong>Geologi & Kewenangan (Pasal 379–382):</strong> Mencakup subsektor geologi (air tanah), dengan penjatuhan sanksi oleh menteri terkait, pemda, KEK, atau KPBPB sesuai kewenangannya.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Khusus subsektor ketenagalistrikan, denda administratifnya masuk melalui mekanisme PNBP or penerimaan daerah.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Industri or pengelola kawasan yang mengoperasikan pembangkit listrik sendiri (captive power) tanpa Sertifikat Laik Operasi, or memanfaatkan air tanah tanpa izin.</div>
            </div>`
         ],
         briefPoints: [
@@ -192,7 +169,7 @@ window.REGULASI_DATA["pp28-2025"] = {
           `<strong>Ketenagalistrikan (Pasal 370–373):</strong> Denda administratif via <mark class="highlighted">PNBP / penerimaan daerah</mark>.`
         ],
         precisionNote: `Integrasi denda ketenagalistrikan dengan PNBP memastikan kepatuhan standar keselamatan instalasi listrik.`,
-        bridge: `Mari beralih ke sektor Ketenaganukliran yang memiliki rezim sanksi berjenjang 4 tahap di Pasal 383–414.`
+        bridge: `Selanjutnya, kita cermati sektor ESDM pada Pasal 369–382.`
       },
       {
         id: 7,
@@ -204,29 +181,20 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 30 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Khusus Sektor Ketenaganukliran, mekanisme sanksinya diterapkan secara <strong>berjenjang dan ketat</strong>:</p>
              <ul class="baca-list">
-               <li>
-                 <strong>Berjenjang empat tahap:</strong>
-                 <ul>
-                   <li><strong>01 Peringatan 1 sampai 3</strong> — wajib ditindaklanjuti dalam jangka waktu tertentu.</li>
-                   <li><strong>02 Henti sementara</strong> — pemegang PB tetap bertanggung jawab atas keselamatan.</li>
-                   <li><strong>03 Pembekuan PB/PB UMKU</strong> — wajib ditindaklanjuti umumnya <strong>maksimal 3 bulan</strong>.</li>
-                   <li><strong>04 Pencabutan PB</strong> — eks pemegang tetap <strong>wajib dekomisioning</strong> and dapat didenda.</li>
-                 </ul>
-               </li>
-               <li>Berlaku untuk radiasi pengion, instalasi nuklir, pertambangan bahan galian nuklir, and pendukung; dikenakan kepala badan pengawasan ketenaganukliran.</li>
+               <li>Dimulai dari <strong>Peringatan 1–3</strong>, di mana pemegang PB wajib menindaklanjuti tiap peringatan dalam jangka waktu tertentu (masing-masing paling lama <strong>10 hari</strong>).</li>
+               <li>Jika tidak ditindaklanjuti, dikenakan <strong>pembekuan hingga henti sementara</strong>—kegiatan dihentikan, namun pemegang PB tetap bertanggung jawab penuh atas keselamatan.</li>
+               <li>Apabila kewajiban pembekuan tetap diabaikan, sanksi berlanjut hingga <strong>pencabutan PB dan/atau PB UMKU</strong>.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Ini salah satu sanksi paling ketat karena berjenjang 4 tahap, and meski izin dicabut, eks pemegang tetap wajib dekomisioning.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Tidak hanya PLTN, tapi juga berlaku pada rumah sakit yang memakai alat radioterapi/X-ray or industri manufaktur yang memakai alat uji las berbasis radiografi.</div>
            </div>`
         ],
         briefPoints: [
-          `<strong>4 Tahap Berjenjang:</strong> Peringatan (1–3) → Henti Sementara → Pembekuan (maks. 3 bln) → <mark class="highlighted">Pencabutan PB</mark>.`,
-          `<strong>Kewajiban Mutlak:</strong> Eks pemegang izin wajib melaksanakan <mark class="highlighted">dekomisioning</mark> fasilitas radiasi/nuklir.`
+          `<strong>4 Tahap Berjenjang:</strong> Peringatan (1–3) → Henti Sementara → Pembekuan → <mark class="highlighted">Pencabutan PB</mark>.`,
+          `<strong>Kewajiban Mutlak:</strong> Eks pemegang izin wajib melaksanakan pengawasan ketat dan keselamatan nuklir.`
         ],
-        precisionNote: `Kewajiban dekomisioning pasca-pencabutan (Pasal 383–414) menjamin nihilnya risiko paparan radiasi terbengkalai.`,
-        bridge: `Berikutnya, kita tinjau sektor Perindustrian and Perdagangan di Pasal 415–434.`
+        precisionNote: `Kepatuhan berjenjang di sektor ketenaganukliran menjamin nihilnya risiko radiasi berbahaya.`,
+        bridge: `Mari beralih ke sektor Ketenaganukliran yang memiliki rezim sanksi berjenjang di Pasal 383–414.`
       },
       {
         id: 8,
@@ -238,31 +206,18 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li>
-                 <strong>Pasal 415–423 (Perindustrian):</strong>
-                 <ul>
-                   <li>PB tanpa kegiatan: dikenai <strong>peringatan 3 kali</strong> lalu pencabutan.</li>
-                   <li>Tanpa PB: dikenai peringatan, denda berbasis nilai investasi, penutupan sementara, pembekuan, hingga pencabutan.</li>
-                   <li>Dikenakan Menteri Perindustrian, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB.</li>
-                 </ul>
-               </li>
-               <li>
-                 <strong>Pasal 424–434 (Perdagangan & Metrologi Legal):</strong><br>
-                 Teguran tertulis, penghentian sementara, paksaan pemerintah (penarikan barang, penutupan lokasi, <strong>pemblokiran sistem elektronik</strong>), denda, pembekuan, pencabutan, and daftar hitam.
-               </li>
+               <li><strong>Perindustrian (Pasal 415–423):</strong> PB tanpa kegiatan dikenai peringatan 3 kali lalu pencabutan. Jika beroperasi tanpa PB, dikenai peringatan, denda berbasis nilai investasi, penutupan sementara, pembekuan, hingga pencabutan oleh instansi berwenang.</li>
+               <li><strong>Perdagangan & Metrologi Legal (Pasal 424–434):</strong> Teguran tertulis, penghentian sementara, paksaan pemerintah (penarikan barang, penutupan lokasi, dan pemblokiran sistem elektronik), hingga denda, pembekuan, pencabutan, dan daftar hitam.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Perhatikan di perdagangan ada sanksi pemblokiran sistem elektronik, sementara di industri ada batas 3 kali peringatan bagi izin tanpa kegiatan.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Pabrik yang sudah pegang izin di kawasan industri tapi bertahun-tahun tidak ada pembangunan fisik, izinnya dicabut setelah 3 kali peringatan. Di perdagangan, penutupan paksa SPBU nakal oleh tim metrologi legal or pemblokiran akun marketplace penjual barang tanpa SNI.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Perindustrian (Pasal 415–423):</strong> Peringatan <mark class="highlighted">3×</mark> bagi izin tanpa kegiatan → pencabutan.`,
-          `<strong>Perdagangan (Pasal 424–434):</strong> Termasuk penarikan barang, penutupan lokasi, and <mark class="highlighted">pemblokiran sistem elektronik</mark>.`
+          `<strong>Perdagangan (Pasal 424–434):</strong> Termasuk penarikan barang, penutupan lokasi, dan <mark class="highlighted">pemblokiran sistem elektronik</mark>.`
         ],
-        precisionNote: `Pemblokiran sistem elektronik di sektor perdagangan memberikan respons cepat terhadap pelanggaran niaga-el (e-commerce).`,
-        bridge: `Mari lanjutkan ke sektor PU & Perumahan Rakyat serta Transportasi pada Pasal 435–451.`
+        precisionNote: `Pemblokiran sistem elektronik di sektor perdagangan memberikan respons cepat terhadap pelanggaran niaga-el.`,
+        bridge: `Berikutnya, kita tinjau sektor Perindustrian dan Perdagangan di Pasal 415–434.`
       },
       {
         id: 9,
@@ -274,25 +229,10 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 20 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li>
-                 <strong>Pasal 435–445 (PU & Perumahan Rakyat):</strong>
-                 <ul>
-                   <li>Jasa konstruksi: dikenai peringatan, denda, penghentian sementara, pencabutan PB, and <strong>daftar hitam</strong>.</li>
-                   <li>Ada larangan khusus bagi pemegang PB sumber daya air, bina marga, air minum, and pengembangan perumahan.</li>
-                 </ul>
-               </li>
-               <li>
-                 <strong>Pasal 446–451 (Transportasi):</strong>
-                 <ul>
-                   <li>Peringatan, pembekuan sertifikat/PB/PB UMKU, denda berdiri sendiri or bersama sanksi lain, daya paksa polisional, pencabutan sertifikat and PB secara bertahap or tidak bertahap.</li>
-                   <li>Dikenakan Menteri Transportasi, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB.</li>
-                 </ul>
-               </li>
+               <li><strong>PU & Perumahan Rakyat (Pasal 435–445):</strong> Untuk jasa konstruksi dikenakan peringatan, denda, penghentian sementara, pencabutan PB, hingga daftar hitam. Selain itu, ada larangan khusus bagi pemegang PB sumber daya air, bina marga, air minum, dan pengembangan perumahan.</li>
+               <li><strong>Transportasi (Pasal 446–451):</strong> Peringatan, pembekuan sertifikat/PB/PB UMKU, denda (berdiri sendiri atau bersama sanksi lain), daya paksa polisional, hingga pencabutan sertifikat dan PB secara bertahap atau tidak bertahap oleh instansi berwenang.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Sanksi daftar hitam di jasa konstruksi membuat perusahaan tidak bisa ikut tender proyek lagi.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Kontraktor yang gagal menjaga mutu bangunan sehingga terjadi kecelakaan kerja bisa masuk daftar hitam LKPP; di transportasi, perusahaan logistik yang melanggar keselamatan armada bisa dibekukan izin operasionalnya.</div>
            </div>`
         ],
         briefPoints: [
@@ -300,7 +240,7 @@ window.REGULASI_DATA["pp28-2025"] = {
           `<strong>Transportasi (Pasal 446–451):</strong> Pembekuan, denda mandiri/bersamaan, daya paksa, hingga pencabutan izin.`
         ],
         precisionNote: `Sanksi daftar hitam konstruksi langsung terhubung dengan sistem pengadaan barang/jasa pemerintah secara nasional.`,
-        bridge: `Selanjutnya kita tinjau sektor Kesehatan, Obat & Pangan, Pendidikan, Pariwisata, dan Keagamaan di Pasal 452–471.`
+        bridge: `Mari lanjutkan ke sektor PU & Perumahan Rakyat serta Transportasi pada Pasal 435–451.`
       },
       {
         id: 10,
@@ -312,14 +252,12 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Pada kelompok sektor pelayanan publik:</p>
              <ul class="baca-list">
-               <li><strong>Pasal 452–463 (Kesehatan, Obat & Makanan):</strong> Peringatan, penghentian sementara, denda, daya paksa, pencabutan, penarikan produk, pemblokiran media elektronik; Pelaku Usaha <strong>berhak mengajukan keberatan (Pasal 456)</strong>.</li>
-               <li><strong>Pasal 464–465 (Pendidikan & Kebudayaan):</strong> Peringatan, penarikan produk, pembekuan, pencabutan; khusus film mencakup penghentian pembuatan, pengedaran, pertunjukan, penjualan, and penyewaan.</li>
-               <li><strong>Pasal 466–471 (Pariwisata & Keagamaan):</strong> Pariwisata dari peringatan sampai pencabutan PB; haji khusus and umrah meliputi teguran, denda, penghentian, paksaan, pembekuan, and pencabutan.</li>
+               <li><strong>Kesehatan, Obat & Makanan (Ps. 452–463):</strong> Peringatan, penghentian sementara, denda, daya paksa, pencabutan, penarikan produk, hingga pemblokiran media elektronik. Namun Pelaku Usaha berhak mengajukan keberatan sesuai Pasal 456.</li>
+               <li><strong>Pendidikan & Kebudayaan (Ps. 464–465):</strong> Peringatan, penarikan produk, pembekuan, dan pencabutan; khusus perfilman berupa penghentian pembuatan, pengedaran, pertunjukan, penjualan, dan penyewaan.</li>
+               <li><strong>Pariwisata & Keagamaan (Pasal 466–471):</strong> Pariwisata mulai dari peringatan sampai pencabutan PB; sedangkan penyelenggara haji khusus & umrah dikenai teguran, denda, penghentian, paksaan, pembekuan, hingga pencabutan.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Poin penting di Pasal 456 adalah adanya hak bagi pelaku usaha di sektor kesehatan untuk mengajukan keberatan.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Penarikan sirup obat or produk kosmetik tanpa izin edar oleh BPOM, or pencabutan izin biro travel umrah yang gagal memberangkatkan jemaah.</div>
            </div>`
         ],
         briefPoints: [
@@ -327,7 +265,7 @@ window.REGULASI_DATA["pp28-2025"] = {
           `<strong>Pariwisata & Haji/Umrah:</strong> Teguran, denda, penghentian, hingga pencabutan izin penyelenggara.`
         ],
         precisionNote: `Hak keberatan di Pasal 456 menjamin prinsip due process of law bagi pelaku usaha di sektor kesehatan.`,
-        bridge: `Mari masuk ke Sektor Pos, Telekomunikasi, dan Penyiaran pada Pasal 472–510.`
+        bridge: `Selanjutnya kita tinjau sektor Kesehatan, Obat & Pangan, Pendidikan, Pariwisata, dan Keagamaan di Pasal 452–471.`
       },
       {
         id: 11,
@@ -335,27 +273,22 @@ window.REGULASI_DATA["pp28-2025"] = {
         chapter: `Bab XI · Pasal 472–510`,
         pasal: `Pasal 472–510`,
         title: `Slide 11 — Sanksi Pos, Telekomunikasi, dan Penyiaran`,
-        summary: `Sanksi frekuensi radio, penarikan & pemusnahan perangkat telekomunikasi tanpa sertifikat, serta tarif denda per satuan (Rp100.000).`,
+        summary: `Sanksi frekuensi radio, penarikan & pemusnahan perangkat telekomunikasi tanpa sertifikat, serta tarif denda per satuan.`,
         duration: `~1 mnt 30 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li><strong>Pasal 472–483:</strong> Teguran tertulis, denda, penghentian sementara, daya paksa polisional, pencabutan layanan/PB; direksi or pengurus dapat masuk <strong>daftar hitam</strong>.</li>
-               <li><strong>Pasal 484–499:</strong> Hak labuh satelit, izin pita frekuensi radio, and izin stasiun radio atas data tidak benar, biaya tidak dilunasi, or gangguan merugikan.</li>
-               <li><strong>Pasal 500–508:</strong> Perangkat telekomunikasi tanpa sertifikat dikenai teguran, denda, penarikan; sertifikat dicabut and diumumkan; perangkat <strong>dapat dimusnahkan</strong>.</li>
-               <li><strong>Pasal 509–510:</strong> Tarif denda tertentu dihitung per satuan, contohnya <strong>Rp100.000</strong>; dikenakan menteri urusan komunikasi and digital.</li>
+               <li><strong>Pasal 472–483:</strong> Teguran tertulis, denda, penghentian sementara, daya paksa polisional, pencabutan layanan/PB, serta direksi atau pengurusnya dapat dimasukkan ke dalam daftar hitam.</li>
+               <li><strong>Pasal 484–499:</strong> Terkait hak labuh satelit, izin pita frekuensi radio, dan izin stasiun radio—sanksi dikenakan atas penyampaian data tidak benar, biaya tidak dilunasi, atau gangguan yang merugikan.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Perangkat telekomunikasi ilegal tidak hanya ditarik dari peredaran, tapi juga bisa dimusnahkan.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Razia repeater penguat sinyal seluler ilegal yang mengganggu frekuensi operator resmi, or penjualan smartphone and router impor yang belum bersertifikat Postel/Komdigi.</div>
            </div>`
         ],
         briefPoints: [
-          `<strong>Frekuensi & Satelit (Pasal 484–499):</strong> Sanksi atas data tidak benar, tunggakan biaya, or gangguan frekuensi.`,
-          `<strong>Perangkat Telekomunikasi (Pasal 500–508):</strong> Penarikan, pencabutan sertifikat, and <mark class="highlighted">pemusnahan perangkat</mark> ilegal.`
+          `<strong>Frekuensi & Satelit (Pasal 484–499):</strong> Sanksi atas data tidak benar, tunggakan biaya, atau gangguan frekuensi.`,
+          `<strong>Perangkat Telekomunikasi:</strong> Penarikan, pencabutan sertifikat, dan pemusnahan perangkat ilegal.`
         ],
-        precisionNote: `Kewenangan pemusnahan perangkat telekomunikasi ilegal (Pasal 500–508) melindungi spektrum frekuensi publik dari interferensi.`,
-        bridge: `Berikutnya, sektor Hankam, Ekraf, Naker, Koperasi, dan Penanaman Modal di Pasal 511–528.`
+        precisionNote: `Kewenangan pemusnahan perangkat telekomunikasi ilegal melindungi spektrum frekuensi publik dari interferensi.`,
+        bridge: `Mari masuk ke Sektor Pos, Telekomunikasi, dan Penyiaran pada Pasal 472–510.`
       },
       {
         id: 12,
@@ -367,28 +300,19 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 20 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li>
-                 <strong>Pasal 511–515 (Pertahanan & Keamanan):</strong>
-                 <ul>
-                   <li>Industri pertahanan: peringatan 1–2, pencabutan penetapan/sertifikat/izin, daftar hitam, and <strong>dapat berlanjut ke proses hukum</strong>.</li>
-                   <li>Jasa pengamanan: peringatan, pembekuan, pencabutan.</li>
-                 </ul>
-               </li>
-               <li><strong>Pasal 516–523 (Ekraf, Informasi Geospasial, Naker):</strong> Peringatan, penghentian sementara, denda administratif, and pencabutan PB.</li>
-               <li><strong>Pasal 524–528 (Koperasi & Penanaman Modal):</strong> Peringatan, penghentian/pembekuan kegiatan, denda, daya paksa polisional, and pencabutan PB.</li>
+               <li><strong>Pertahanan & Keamanan (Ps. 511–515):</strong> Industri pertahanan dikenai peringatan 1–2, pencabutan penetapan/sertifikat/izin, daftar hitam, dan dapat berlanjut ke proses hukum; sedangkan jasa pengamanan dikenai peringatan, pembekuan, dan pencabutan.</li>
+               <li><strong>Ekraf, Informasi Geospasial, & Naker (Ps. 516–523):</strong> Peringatan, penghentian sementara, denda administratif, dan pencabutan PB.</li>
+               <li><strong>Koperasi & Penanaman Modal (Ps. 524–528):</strong> Peringatan, penghentian/pembekuan kegiatan, denda, daya paksa polisional, hingga pencabutan PB.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Khusus industri pertahanan, sanksi administratifnya dapat langsung berlanjut ke proses hukum.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Di ketenagakerjaan, perusahaan yang tidak melaporkan penggunaan Tenaga Kerja Asing (TKA) or melanggar aturan K3 bisa dikenai teguran, denda, hingga penghentian sementara operasional.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Hankam (Pasal 511–515):</strong> Industri pertahanan (peringatan 1–2, cabut izin, <mark class="highlighted">daftar hitam</mark>, proses hukum).`,
           `<strong>Koperasi & Penanaman Modal (Pasal 524–528):</strong> Peringatan, beku/henti kegiatan, denda, daya paksa, cabut PB.`
         ],
-        precisionNote: `Keterhubungan industri pertahanan dengan proses hukum pidana (Pasal 511) menegaskan aspek kedaulatan negara.`,
-        bridge: `Mari tinjau dua isu strategis penutup Bab XI: PSTE dan Lingkungan Hidup di Pasal 529–543.`
+        precisionNote: `Keterhubungan industri pertahanan dengan proses hukum pidana menegaskan aspek kedaulatan negara.`,
+        bridge: `Berikutnya, sektor Hankam, Ekraf, Naker, Koperasi, dan Penanaman Modal di Pasal 511–528.`
       },
       {
         id: 13,
@@ -400,21 +324,19 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Penutup Bab XI mencakup dua sektor krusial:</p>
              <ul class="baca-list">
-               <li><strong>Pasal 529–540 (PSTE):</strong> IoT, sertifikasi elektronik, PSE lingkup privat, AI, blockchain, software dikenai teguran, denda <strong>Rp100.000 per satuan</strong>, penghentian sementara, pemutusan akses, dikeluarkan dari daftar PSE, and pencabutan PB. (Khusus UMK-M penerbit software gim: teguran kesatu jika tidak berkegiatan 3 tahun berturut-turut di Pasal 539).</li>
-               <li><strong>Pasal 541–543 (Lingkungan Hidup):</strong> Teguran tertulis, paksaan pemerintah, denda, pembekuan, pencabutan PB; dikenakan Menteri LH, gubernur, bupati/wali kota, kepala Administrator KEK, kepala BP KPBPB and <strong>dapat didelegasikan ke pejabat penegakan hukum</strong>.</li>
+               <li><strong>PSTE (Pasal 529–540):</strong> Mencakup IoT, sertifikasi elektronik, PSE lingkup privat, AI, blockchain, dan software. Sanksinya berupa teguran, <strong>denda administratif Rp100.000 per poin pelanggaran</strong>, penghentian sementara, pemutusan akses, dikeluarkan dari daftar PSE, hingga pencabutan PB. Khusus UMK-M penerbit software gim yang tidak berkegiatan <strong>3 tahun berturut-turut</strong> dikenai teguran kesatu (Pasal 539).</li>
+               <li><strong>Lingkungan Hidup (Pasal 541–543):</strong> Teguran tertulis, paksaan pemerintah, denda, pembekuan, dan pencabutan PB oleh instansi berwenang, yang dapat didelegasikan ke pejabat penegakan hukum.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Untuk sektor Lingkungan Hidup, penegakan sanksinya dapat didelegasikan ke pejabat penegakan hukum.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Di PSTE, pemutusan akses or pemblokiran aplikasi/situs yang tidak mendaftar PSE lingkup privat. Di Lingkungan Hidup, pabrik yang membuang limbah B3 or air limbah melebihi baku mutu ke sungai lalu disegel and didenda.</div>
            </div>`
         ],
         briefPoints: [
-          `<strong>PSTE (Pasal 529–540):</strong> Denda administratif <mark class="highlighted">Rp100.000 per satuan/poin pelanggaran</mark> serta pemutusan akses.`,
+          `<strong>PSTE (Pasal 529–540):</strong> Denda administratif <mark class="highlighted">Rp100.000 per poin pelanggaran</mark> serta pemutusan akses.`,
           `<strong>Lingkungan Hidup (Pasal 541–543):</strong> Sanksi dapat <mark class="highlighted">didelegasikan ke pejabat penegakan hukum</mark>.`
         ],
-        precisionNote: `Rumus denda Rp100.000 per poin pelanggaran PSTE (Pasal 533) memberikan kepastian kalkulasi sanksi digital.`,
-        bridge: `Tuntas Bab XI, sekarang kita masuk ke Bab XII mengenai Ketentuan Lain-Lain di Pasal 544–546.`
+        precisionNote: `Rumus denda Rp100.000 per poin pelanggaran PSTE memberikan kepastian kalkulasi sanksi digital.`,
+        bridge: `Mari tinjau dua isu strategis penutup Bab XI: PSTE dan Lingkungan Hidup di Pasal 529–543.`
       },
       {
         id: 14,
@@ -426,23 +348,20 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 20 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li><strong>Pasal 544 (Evaluasi):</strong> Pemerintah Pusat mengevaluasi pelaksanaan PP ini untuk percepatan cipta kerja; dilaksanakan <strong>Menko Perekonomian</strong>.</li>
-               <li><strong>Pasal 545 (Diskresi):</strong> Bila aturan tidak mengatur, tidak lengkap, tidak jelas, and/or terjadi <strong>stagnasi pemerintahan</strong>, menteri/kepala lembaga, gubernur, bupati/wali kota, kepala Administrator KEK, or kepala BP KPBPB dapat melakukan diskresi untuk mengatasi persoalan konkret PBBR.</li>
-               <li><strong>Pasal 546 (Transisi Pengawasan):</strong> Selama subsistem Pengawasan OSS belum tersedia, pengawasan tetap dilakukan sesuai aturan and kewenangan masing-masing.</li>
+               <li><strong>Pasal 544 (Evaluasi):</strong> Pemerintah Pusat mengevaluasi pelaksanaan PP ini untuk percepatan cipta kerja, dilaksanakan oleh Menko Perekonomian.</li>
+               <li><strong>Pasal 545 (Diskresi):</strong> Bila aturan tidak mengatur, tidak lengkap, tidak jelas, dan/atau terjadi stagnasi pemerintahan, pejabat berwenang dapat melakukan diskresi untuk mengatasi persoalan konkret PBBR.</li>
+               <li><strong>Pasal 546 (Transisi Pengawasan):</strong> Selama subsistem Pengawasan OSS belum tersedia, pengawasan tetap dilakukan sesuai aturan dan kewenangan masing-masing.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Pasal 545 soal diskresi ini menjadi pegangan penting bagi pejabat—termasuk Kepala Administrator KEK—saat menghadapi kasus konkret yang aturannya belum rinci.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Selama subsistem pengawasan di OSS belum sepenuhnya terintegrasi untuk fitur tertentu, pengawasan lapangan seperti yang kita lakukan di KEK tetap berjalan memakai mekanisme and kewenangan yang sudah ada.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Pasal 544 (Evaluasi):</strong> Dikoordinasikan oleh <mark class="highlighted">Menko Perekonomian</mark>.`,
           `<strong>Pasal 545 (Diskresi):</strong> Mengatasi aturan yang belum lengkap atau <mark class="highlighted">stagnasi pemerintahan</mark>.`,
-          `<strong>Pasal 546 (Fallback):</strong> Subsistem Pengawasan OSS belum tersedia → pengawasan tetap jalan sesuai kewenangan.`
+          `<strong>Pasal 546 (Fallback):</strong> Subsistem Pengawasan OSS belum tersedia → pengawasan tetap jalan.`
         ],
-        precisionNote: `Pasal 546 berfungsi sebagai jaring pengaman agar tidak ada kekosongan pengawasan selama masa transisi sistem elektronik.`,
-        bridge: `Setelah ketentuan lain-lain, mari kita cermati Ketentuan Peralihan di Bab XIII (Pasal 547–548).`
+        precisionNote: `Pasal 546 berfungsi sebagai jaring pengaman agar tidak ada kekosongan pengawasan selama masa transisi sistem.`,
+        bridge: `Tuntas Bab XI, sekarang kita masuk ke Bab XII mengenai Ketentuan Lain-Lain di Pasal 544–546.`
       },
       {
         id: 15,
@@ -454,30 +373,18 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 25 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li>
-                 <strong>Pasal 547:</strong>
-                 Permohonan yang sedang berproses tetap diproses berdasarkan <strong>PP 5/2021</strong> sampai Sistem OSS yang disesuaikan beroperasi.
-                 <ul>
-                   <li>Sertifikat standar belum terverifikasi (menengah tinggi);</li>
-                   <li>Izin percepatan yang belum memenuhi syarat (tinggi); and</li>
-                   <li>PB UMKU belum efektif.</li>
-                   <li><em>Catatan:</em> Lembaga pengawas perdagangan berjangka (Bappebti sebelum beralih ke OJK) tetap menangani PB aset keuangan digital/kripto sampai tugasnya beralih.</li>
-                 </ul>
-               </li>
-               <li><strong>Pasal 548:</strong> Pelaku Usaha yang memiliki hak akses <strong>wajib memperbarui data hak akses di OSS</strong>; notifikasi dikirim via e-mail terdaftar.</li>
+               <li><strong>Pasal 547 (Permohonan Berjalan):</strong> Permohonan yang sedang berproses tetap memakai PP 5/2021 sampai Sistem OSS yang disesuaikan beroperasi—mencakup sertifikat standar belum terverifikasi (risiko menengah tinggi), izin percepatan belum memenuhi syarat (risiko tinggi), serta PB UMKU belum efektif. Pengawasan PB aset keuangan digital tetap oleh pengawas perdagangan berjangka hingga peralihan selesai.</li>
+               <li><strong>Pasal 548 (Pembaruan Hak Akses):</strong> Pelaku Usaha yang sudah memiliki hak akses sebelum PP ini berlaku wajib memperbarui data hak akses pada Sistem OSS, dengan notifikasi melalui email terdaftar.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Intinya, aturan ini mencegah vacuum or mandeknya perizinan saat masa transisi sistem.</div>
-             <div class="note-example"><span class="note-example-title">Contoh Nyata</span>Pengalihan pengawasan aset kripto dari Bappebti ke OJK yang tetap berjalan bertahap tanpa menghentikan transaksi, or perusahaan yang tetap bisa menyelesaikan izin yang sudah telanjur masuk di OSS sebelum sistem barunya aktif.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Pasal 547 (Jalur Transisi):</strong> Permohonan dalam proses tetap diselesaikan via <mark class="highlighted">PP 5/2021</mark> sampai OSS baru siap.`,
           `<strong>Pasal 548 (Hak Akses):</strong> Pemegang hak akses lama <mark class="highlighted">wajib memperbarui data hak akses</mark> di OSS.`
         ],
-        precisionNote: `Pasal 547 and 548 memberikan kepastian hukum bagi dokumen perizinan yang sedang berjalan di tengah migrasi sistem.`,
-        bridge: `Kini kita tiba di bab pamungkas: Ketentuan Penutup di Bab XIV (Pasal 549–552).`
+        precisionNote: `Pasal 547 dan 548 memberikan kepastian hukum bagi dokumen perizinan yang sedang berjalan di tengah migrasi sistem.`,
+        bridge: `Setelah ketentuan lain-lain, mari kita cermati Ketentuan Peralihan di Bab XIII (Pasal 547–548).`
       },
       {
         id: 16,
@@ -489,23 +396,21 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `~1 mnt 30 dtk`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
              <ul class="baca-list">
-               <li><strong>Pasal 549:</strong> Izin yang sudah terbit tetap berlaku; nomenklatur lama dibaca sesuai PP ini; sertifikat pariwisata tetap berlaku dengan pemutakhiran.</li>
-               <li><strong>Pasal 550:</strong> Aturan lama berlaku sepanjang tidak bertentangan; <strong>PP 5/2021 dicabut and dinyatakan tidak berlaku</strong>.</li>
-               <li><strong>Pasal 551:</strong> Aturan pelaksana serta penyesuaian OSS and SINSW wajib selesai paling lama <strong>4 bulan</strong>.</li>
-               <li><strong>Pasal 552:</strong> Mulai berlaku pada tanggal diundangkan, yaitu <strong>5 Juni 2025</strong>.</li>
+               <li><strong>Pasal 549 (Keberlakuan Izin Lama):</strong> Persyaratan dasar, PB, dan PB UMKU yang sudah terbit tetap berlaku (kecuali ketentuan PP 28/2025 lebih menguntungkan). Nomenklatur lama dibaca sesuai PP ini, dan sertifikat standar pariwisata tetap berlaku dengan pemutakhiran administrasi serta wajib diunggah ke OSS.</li>
+               <li><strong>Pasal 550 (Pencabutan):</strong> Aturan lama berlaku sepanjang tidak bertentangan, dan <strong>PP 5/2021 dicabut dan dinyatakan tidak berlaku</strong>.</li>
+               <li><strong>Pasal 551 (Batas Penyesuaian):</strong> Aturan pelaksana serta penyesuaian OSS dan SINSW wajib selesai paling lama <strong>4 bulan</strong>.</li>
+               <li><strong>Pasal 552 (Berlaku):</strong> Mulai berlaku pada tanggal diundangkan, yaitu <strong>5 Juni 2025</strong>.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Tambahan penting di Pasal 549: izin yang sudah terbit tetap berlaku, kecuali ketentuan di PP 28/2025 ini justru lebih menguntungkan bagi pelaku usaha.</div>
            </div>`
         ],
         briefPoints: [
           `<strong>Pasal 549 (Izin Lama):</strong> Tetap berlaku — kecuali <mark class="highlighted">PP 28/2025 lebih menguntungkan</mark> bagi pelaku usaha.`,
-          `<strong>Pasal 550 & 551:</strong> <mark class="highlighted">PP 5/2021 dicabut</mark>; Aturan pelaksana & penyesuaian OSS/SINSW wajib tuntas maks. <strong>4 bulan</strong>.`,
+          `<strong>Pasal 550 & 551:</strong> <mark class="highlighted">PP 5/2021 dicabut</mark>; Penyesuaian OSS/SINSW wajib tuntas maks. <strong>4 bulan</strong>.`,
           `<strong>Pasal 552:</strong> Berlaku efektif sejak <strong>5 Juni 2025</strong>.`
         ],
         precisionNote: `Frasa "lebih menguntungkan" di Pasal 549 memberikan hak pilihan (opt-in) bagi pelaku usaha untuk langsung menikmati kemudahan regulasi baru.`,
-        bridge: `Presentasi tuntas. Mari kita buka sesi diskusi and tanya jawab di slide terakhir.`
+        bridge: `Kini kita tiba di bab pamungkas: Ketentuan Penutup di Bab XIV (Pasal 549–552).`
       },
       {
         id: 17,
@@ -517,21 +422,22 @@ window.REGULASI_DATA["pp28-2025"] = {
         duration: `Fleksibel`,
         fullScript: [
           `<div class="script-content">
-             <span class="baca-title-badge">[BACA]</span>
+             <p>Sebagai penutup, inti dari <strong>PP 28/2025</strong> adalah mewujudkan perizinan berbasis risiko yang:</p>
              <ul class="baca-list">
-               <li><strong>Penutup & Kesimpulan:</strong></li>
-               <li>Inti PP 28/2025: perizinan berbasis risiko yang lebih sederhana, seluruh proses melalui Sistem OSS, batas waktu layanan yang jelas, and pengawasan yang terencana.</li>
-               <li><strong>Sesi tanya jawab.</strong></li>
+               <li>Lebih sederhana;</li>
+               <li>Seluruh proses terpusat melalui Sistem OSS;</li>
+               <li>Batas waktu layanan yang jelas; dan</li>
+               <li>Pengawasan yang terencana.</li>
              </ul>
-             <div class="note-improve"><strong>[IMPROVE]:</strong> Sekian paparan untuk Bab XI sampai Bab XIV. Silakan kalau ada pertanyaan or diskusi.</div>
+             <p>Terima kasih, silakan jika ada pertanyaan pada sesi tanya jawab.</p>
            </div>`
         ],
         briefPoints: [
-          `<strong>Kesimpulan:</strong> PP 28/2025 mewujudkan kepastian hukum and penegakan berbasis risiko.`,
+          `<strong>Kesimpulan:</strong> PP 28/2025 mewujudkan kepastian hukum dan penegakan berbasis risiko.`,
           `<strong>Sesi Tanya Jawab:</strong> Dibuka untuk pendalaman materi per sektor.`
         ],
         precisionNote: `Sesi diskusi terbuka untuk seluruh aspek teknis sanksi maupun peralihan Bab XI–XIV.`,
-        bridge: `Terima kasih.`
+        bridge: `Presentasi tuntas. Mari kita buka sesi diskusi dan tanya jawab di slide terakhir.`
       }
     ],
   GLOSSARY_DATA: [

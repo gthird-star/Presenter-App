@@ -78,12 +78,86 @@ html, body {
 
 .presenter-stage {
   display: grid;
-  grid-template-columns: 58fr 42fr;
+  grid-template-columns: 21fr 45fr 34fr;
   gap: 0.75rem;
   padding: 0.5rem 1rem;
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+
+.notes-pane {
+  display: flex; flex-direction: column;
+  background-color: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  border: var(--hairline);
+  overflow: hidden;
+}
+
+.highlight-item {
+  background: #fff;
+  border: 1px solid var(--outline-variant);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.highlight-item summary {
+  padding: 8px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: #fff;
+  font-size: 11px;
+}
+
+.highlight-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.highlight-item summary::before {
+  content: '▸';
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.highlight-item[open] summary::before {
+  content: '▾';
+}
+
+.highlight-item summary .summary-label {
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.highlight-item .details-content {
+  padding: 0 8px 8px 8px;
+}
+
+.highlight-item textarea {
+  width: 100%;
+  min-height: 40px;
+  resize: none;
+  border: 1px solid var(--outline-variant);
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+  display: block;
+  overflow: hidden; /* Hide internal scrollbar */
+}
+
+.highlight-item textarea:focus {
+  border-color: var(--secondary);
 }
 
 .slide-pane {
@@ -123,12 +197,22 @@ html, body {
 .script-content p { margin-bottom: 1.25rem; }
 .bullet-list li { margin-bottom: 0.875rem; }
 
-mark.highlighted {
-  background-color: #FDE68A;
-  color: #1e293b;
-  padding: 2px 4px;
-  border-radius: 4px;
+#prompter-script-area[contenteditable="true"],
+#prompter-bridge-container[contenteditable="true"],
+#prompter-precision-box[contenteditable="true"] {
+  outline: none;
+  border: 2px dashed var(--secondary) !important;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff;
+}
+mark[style*="background-color"], span[style*="background-color"] {
   cursor: pointer;
+  transition: opacity 0.2s;
+  position: relative;
+}
+mark[style*="background-color"]:hover, span[style*="background-color"]:hover {
+  opacity: 0.8;
 }
 
 .nav-band {

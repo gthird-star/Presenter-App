@@ -10,18 +10,21 @@ const appState = {
   visited: [0],
   highlights: {},   // slideId -> HTML
   notes: {},        // slideId -> string
+  isEditing: false,
   autoScrollSpeed: 0, // 0=off, 0.5, 1, 1.5
   cheatSheetOpen: false,
   cheatSheetTab: 'all',
   glossaryOpen: false,
   glossaryFilter: 'Semua',
-  glossarySearch: ''
+  glossarySearch: '',
+  activeHighlightId: null
 };
 
 let timerSeconds = 0;
 let timerInterval = null;
 let scrollInterval = null;
 let noteSaveTimeout = null;
+let prompterSaveTimeout = null;
 
 function loadRegulasi(key) {
   currentRegulasiKey = key;
@@ -139,6 +142,7 @@ function toggleAutoScroll() {
 }
 
 function prevSlide() {
+  if (appState.isEditing) return;
   if (appState.currentSlide > 0) {
     appState.currentSlide--;
     renderAll();
@@ -146,6 +150,7 @@ function prevSlide() {
 }
 
 function nextSlide() {
+  if (appState.isEditing) return;
   if (appState.currentSlide < activeData.SLIDES.length - 1) {
     appState.currentSlide++;
     if (!appState.visited.includes(appState.currentSlide)) {
@@ -156,6 +161,10 @@ function nextSlide() {
 }
 
 function jumpToSlideSelect(index) {
+  if (appState.isEditing) {
+    document.getElementById('slide-jump-select').value = appState.currentSlide;
+    return;
+  }
   appState.currentSlide = parseInt(index);
   if (!appState.visited.includes(appState.currentSlide)) {
     appState.visited.push(appState.currentSlide);
@@ -200,39 +209,88 @@ function renderTeleprompter() {
   const slide = activeData.SLIDES[appState.currentSlide];
   const scriptArea = document.getElementById('prompter-script-area');
   const duration = document.getElementById('prompter-duration');
-  const bridge = document.getElementById('prompter-bridge-text');
+  const bridgeText = document.getElementById('prompter-bridge-text');
+  const bridgeContainer = document.getElementById('prompter-bridge-container');
   const precision = document.getElementById('prompter-precision-box');
   const words = document.getElementById('prompter-words');
 
   if (!scriptArea) return;
 
-  // Render with staggered animation classes
-  if (appState.noteMode === 'full') {
-    scriptArea.innerHTML = slide.fullScript.map((html, idx) => 
-      `<div class="script-reveal-${Math.min(idx + 1, 3)}">${html}</div>`
-    ).join('');
+  const keyPrefix = `presenter_edit_${currentRegulasiKey}_slide_${appState.currentSlide}`;
+  const savedHtml = localStorage.getItem(`${keyPrefix}_script`);
+  const savedBridge = localStorage.getItem(`${keyPrefix}_bridge`);
+  const savedPrecision = localStorage.getItem(`${keyPrefix}_precision`);
+
+  // 1. Script Area
+  if (savedHtml) {
+    scriptArea.innerHTML = savedHtml;
   } else {
-    scriptArea.innerHTML = `<ul class="baca-list script-reveal-1">${slide.briefPoints.map(p => `<li>${p}</li>`).join('')}</ul>`;
+    if (appState.noteMode === 'full') {
+      scriptArea.innerHTML = slide.fullScript.map((html, idx) => 
+        `<div class="script-reveal-${Math.min(idx + 1, 3)}">${html}</div>`
+      ).join('');
+    } else {
+      scriptArea.innerHTML = `<ul class="baca-list script-reveal-1">${slide.briefPoints.map(p => `<li>${p}</li>`).join('')}</ul>`;
+    }
+  }
+
+  // 2. Bridge
+  if (bridgeText && bridgeContainer) {
+    if (savedBridge) {
+      bridgeText.innerHTML = savedBridge;
+      bridgeContainer.style.display = 'block';
+    } else if (slide.bridge && slide.bridge.trim() !== "") {
+      bridgeText.textContent = slide.bridge;
+      bridgeContainer.style.display = 'block';
+      bridgeContainer.className = 'script-reveal-3';
+    } else if (appState.isEditing) {
+      bridgeText.textContent = "";
+      bridgeContainer.style.display = 'block';
+    } else {
+      bridgeContainer.style.display = 'none';
+    }
+  }
+
+  // 3. Precision / Context Note
+  if (precision) {
+    if (savedPrecision) {
+      precision.innerHTML = savedPrecision;
+    } else {
+      precision.textContent = slide.precisionNote;
+      precision.className = 'script-reveal-2';
+    }
+  }
+
+  // Edit State Sync
+  const targets = [scriptArea, bridgeContainer, precision];
+  targets.forEach(el => {
+    if (el) el.contentEditable = appState.isEditing ? "true" : "false";
+  });
+
+  // Auto-tag highlights with IDs if missing
+  const allHighlights = (scriptArea.innerHTML + (bridgeContainer ? bridgeContainer.innerHTML : '') + (precision ? precision.innerHTML : '')).match(/background-color/g);
+  if (allHighlights) {
+    [scriptArea, bridgeContainer, precision].forEach(area => {
+      if (!area) return;
+      const nodes = area.querySelectorAll('mark, span');
+      nodes.forEach(node => {
+        if (node.style.backgroundColor && !node.getAttribute('data-hl-id')) {
+          node.setAttribute('data-hl-id', 'hl-' + Math.random().toString(36).substr(2, 9));
+        }
+      });
+    });
   }
 
   if (duration) duration.textContent = `Estimasi: ${slide.duration}`;
   
-  if (bridge) {
-    bridge.textContent = slide.bridge;
-    bridge.parentElement.className = 'script-reveal-3'; 
-  }
-  
-  if (precision) {
-    precision.textContent = slide.precisionNote;
-    precision.className = 'script-reveal-2';
-  }
-
-  const text = scriptArea.textContent || "";
+  const text = scriptArea.innerText || "";
   const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
   if (words) words.textContent = `${wordCount} kata`;
 
   const scrollArea = document.getElementById('prompter-scroll-area');
   if (scrollArea) scrollArea.scrollTop = 0;
+
+  renderHighlightNotes();
 }
 
 function renderNavigation() {
@@ -425,6 +483,26 @@ function updateProgressBar() {
 
 function renderAll() {
   if (!activeData) return;
+  
+  // Ensure editing state syncs with UI
+  const editBtn = document.getElementById('btn-edit-toggle');
+  const toolbar = document.getElementById('prompter-edit-toolbar');
+  if (editBtn) {
+    editBtn.setAttribute('aria-pressed', appState.isEditing);
+    if (appState.isEditing) {
+      editBtn.textContent = 'Simpan';
+      editBtn.style.background = '#16a34a';
+      editBtn.style.color = '#fff';
+      editBtn.style.borderColor = '#16a34a';
+    } else {
+      editBtn.textContent = 'Edit';
+      editBtn.style.background = 'transparent';
+      editBtn.style.color = 'var(--on-surface)';
+      editBtn.style.borderColor = 'var(--outline)';
+    }
+  }
+  if (toolbar) toolbar.style.display = appState.isEditing ? 'flex' : 'none';
+
   applyFontSize();
   renderSlideVisual();
   renderTeleprompter();
@@ -432,10 +510,172 @@ function renderAll() {
   updateProgressBar();
 }
 
+function toggleEditMode() {
+  appState.isEditing = !appState.isEditing;
+  const scriptArea = document.getElementById('prompter-script-area');
+  const bridge = document.getElementById('prompter-bridge-container');
+  const precision = document.getElementById('prompter-precision-box');
+  
+  if (appState.isEditing) {
+    if (scrollInterval) toggleAutoScroll();
+    [scriptArea, bridge, precision].forEach(el => {
+      if (el) el.contentEditable = "true";
+    });
+  } else {
+    [scriptArea, bridge, precision].forEach(el => {
+      if (el) el.contentEditable = "false";
+    });
+    saveCurrentSlideEdit();
+  }
+  renderAll();
+}
+
+function saveCurrentSlideEdit() {
+  const scriptArea = document.getElementById('prompter-script-area');
+  const bridgeText = document.getElementById('prompter-bridge-text');
+  const precision = document.getElementById('prompter-precision-box');
+  if (!scriptArea) return;
+
+  const keyPrefix = `presenter_edit_${currentRegulasiKey}_slide_${appState.currentSlide}`;
+  localStorage.setItem(`${keyPrefix}_script`, scriptArea.innerHTML);
+  if (bridgeText) localStorage.setItem(`${keyPrefix}_bridge`, bridgeText.innerHTML);
+  if (precision) localStorage.setItem(`${keyPrefix}_precision`, precision.innerHTML);
+
+  const status = document.getElementById('prompter-save-status');
+  if (status) {
+    status.style.display = 'inline';
+    if (prompterSaveTimeout) clearTimeout(prompterSaveTimeout);
+    prompterSaveTimeout = setTimeout(() => {
+      status.style.display = 'none';
+    }, 2000);
+  }
+}
+
+function formatEdit(cmd, val) {
+  if (cmd === 'highlight') {
+    const id = 'hl-' + Date.now();
+    document.execCommand('backColor', false, val);
+    // Find the new element and add ID
+    const selection = window.getSelection();
+    if (selection.rangeCount > 0) {
+      let node = selection.anchorNode.parentElement;
+      if (node && (node.tagName === 'MARK' || node.tagName === 'SPAN')) {
+        if (!node.getAttribute('data-hl-id')) {
+          node.setAttribute('data-hl-id', id);
+        }
+      }
+    }
+  } else if (cmd === 'removeFormat') {
+    document.execCommand('removeFormat', false, null);
+    document.execCommand('backColor', false, 'transparent');
+  } else {
+    document.execCommand(cmd, false, val);
+  }
+  saveCurrentSlideEdit();
+}
+
+function resetCurrentSlideEdit() {
+  if (!confirm("Reset teks slide ini ke naskah asli?")) return;
+  const keyPrefix = `presenter_edit_${currentRegulasiKey}_slide_${appState.currentSlide}`;
+  localStorage.removeItem(`${keyPrefix}_script`);
+  localStorage.removeItem(`${keyPrefix}_bridge`);
+  localStorage.removeItem(`${keyPrefix}_precision`);
+  localStorage.removeItem(`presenter_hl_notes_${currentRegulasiKey}_slide_${appState.currentSlide}`);
+  renderTeleprompter();
+}
+
+function handleEditInput() {
+  if (!appState.isEditing) return;
+  const scriptArea = document.getElementById('prompter-script-area');
+  const words = document.getElementById('prompter-words');
+  const text = scriptArea.innerText || "";
+  const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
+  if (words) words.textContent = `${wordCount} kata`;
+  saveCurrentSlideEdit();
+  renderHighlightNotes(); // Refresh notes panel if highlights changed
+}
+
+function renderHighlightNotes() {
+  const container = document.getElementById('highlight-notes-container');
+  if (!container) return;
+
+  const scriptArea = document.getElementById('prompter-script-area');
+  const bridge = document.getElementById('prompter-bridge-container');
+  const precision = document.getElementById('prompter-precision-box');
+
+  const highlightElements = [];
+  [scriptArea, bridge, precision].forEach(area => {
+    if (!area) return;
+    const nodes = area.querySelectorAll('mark, span');
+    nodes.forEach(node => {
+      if (node.style.backgroundColor) {
+        highlightElements.push({
+          id: node.getAttribute('data-hl-id') || ('hl-' + Math.random().toString(36).substr(2, 9)),
+          text: node.innerText.trim(),
+          color: node.style.backgroundColor
+        });
+      }
+    });
+  });
+
+  if (highlightElements.length === 0) {
+    container.innerHTML = `<div style="font-size: 12px; color: #64748b; text-align: center; margin-top: 2rem;">Belum ada stabilo di slide ini</div>`;
+    return;
+  }
+
+  const notesKey = `presenter_hl_notes_${currentRegulasiKey}_slide_${appState.currentSlide}`;
+  const allNotes = JSON.parse(localStorage.getItem(notesKey) || '{}');
+
+  container.innerHTML = highlightElements.map(hl => `
+    <details class="highlight-item" open>
+      <summary>
+        <span class="summary-label" style="background-color: ${hl.color}; color: #000;">
+          ${hl.text.substring(0, 50)}${hl.text.length > 50 ? '...' : ''}
+        </span>
+      </summary>
+      <div class="details-content">
+        <textarea 
+          spellcheck="false" 
+          placeholder="Tambah catatan..." 
+          oninput="updateHighlightNote('${hl.id}', this.value); autoResizeTextarea(this);"
+          onload="autoResizeTextarea(this)"
+        >${allNotes[hl.id] || ''}</textarea>
+      </div>
+    </details>
+  `).join('');
+
+  // Initial resize for loaded content
+  setTimeout(() => {
+    container.querySelectorAll('textarea').forEach(autoResizeTextarea);
+  }, 50);
+}
+
+function autoResizeTextarea(el) {
+  el.style.height = 'auto';
+  el.style.height = (el.scrollHeight) + 'px';
+}
+
+function toggleAllHighlightNotes() {
+  const container = document.getElementById('highlight-notes-container');
+  if (!container) return;
+  const details = container.querySelectorAll('details');
+  const allOpen = Array.from(details).every(d => d.open);
+  details.forEach(d => d.open = !allOpen);
+}
+
+function updateHighlightNote(hlId, val) {
+  const notesKey = `presenter_hl_notes_${currentRegulasiKey}_slide_${appState.currentSlide}`;
+  const allNotes = JSON.parse(localStorage.getItem(notesKey) || '{}');
+  allNotes[hlId] = val;
+  localStorage.setItem(notesKey, JSON.stringify(allNotes));
+}
+
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.contentEditable === "true") return;
   
+  if (appState.isEditing) return;
+
   if (e.key === 'ArrowRight' || e.key === ' ') {
     e.preventDefault();
     nextSlide();

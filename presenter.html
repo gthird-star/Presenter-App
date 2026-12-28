@@ -32,7 +32,19 @@
 
     <!-- Main Split Stage -->
     <main class="presenter-stage">
-      <!-- Left Pane: Slide Preview -->
+      <!-- Left Pane: Highlight Notes -->
+      <section class="notes-pane" aria-label="Catatan Stabilo">
+        <div class="pane-header" style="padding: 6px 12px; display: flex; justify-content: space-between; align-items: center;">
+          <span class="pane-kicker" style="font-size: 11px;">Catatan Stabilo</span>
+          <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 10px; padding: 1px 4px; background:#fff;" onclick="toggleAllHighlightNotes()" title="Buka/Tutup Semua">Toggle</button>
+        </div>
+        <div class="notes-body" id="highlight-notes-container" style="flex: 1; overflow-y: auto; padding: 0.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Highlight cards injected here -->
+          <div style="font-size: 12px; color: #64748b; text-align: center; margin-top: 2rem;">Belum ada stabilo di slide ini</div>
+        </div>
+      </section>
+
+      <!-- Center Pane: Slide Preview -->
       <section class="slide-pane" id="slide-pane-root" aria-label="Layar Slide Presentasi">
         <div class="pane-header" style="padding: 6px 12px;">
           <div class="pane-header-actions">
@@ -60,6 +72,7 @@
               <button type="button" class="band-btn" id="btn-mode-full" style="color:var(--on-surface); border:none; padding: 2px 6px; font-size: 11px;" onclick="setNoteMode('full')" aria-pressed="true">Lengkap</button>
               <button type="button" class="band-btn" id="btn-mode-brief" style="color:var(--on-surface); border:none; padding: 2px 6px; font-size: 11px;" onclick="setNoteMode('brief')" aria-pressed="false">Ringkas</button>
             </div>
+            <button type="button" class="band-btn" id="btn-edit-toggle" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleEditMode()" aria-pressed="false">Edit</button>
             <button type="button" class="band-btn" id="btn-auto-scroll" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleAutoScroll()" aria-pressed="false">Auto-Scroll</button>
             <button type="button" class="band-btn" id="btn-note-toggle" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px;" onclick="toggleSlideNote()" title="Catatan Pribadi Slide Ini">
               Catatan <span id="note-btn-dot" style="display:none; width:6px; height:6px; background:#eab308; border-radius:50%; display:inline-block; margin-left:2px;"></span>
@@ -68,14 +81,25 @@
         </div>
 
         <div class="prompter-body" id="prompter-scroll-area">
-          <div id="prompter-script-area">
+          <div id="prompter-edit-toolbar" style="display: none; align-items: center; gap: 6px; margin-bottom: 1rem; padding: 6px 10px; background: #f8fafc; border: 1px solid var(--outline); border-radius: 6px; font-size: 12px; flex-wrap: wrap;">
+            <span style="font-weight:600; color:var(--primary);">Format:</span>
+            <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px; background:#fff;" onclick="formatEdit('bold')" title="Tebal (Bold)"><b>B</b></button>
+            <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px; background:#FDE68A;" onclick="formatEdit('highlight', '#FDE68A')" title="Stabilo Kuning">Stabilo 1</button>
+            <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px; background:#BBF7D0;" onclick="formatEdit('highlight', '#BBF7D0')" title="Stabilo Hijau">Stabilo 2</button>
+            <button type="button" class="band-btn" style="color:var(--on-surface); border-color:var(--outline); font-size: 11px; padding: 2px 6px; background:#fff;" onclick="formatEdit('removeFormat')" title="Hapus Format">Hapus Format</button>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+              <span id="prompter-save-status" style="font-size: 11px; color: #16a34a; display: none; font-weight: 500;">Tersimpan</span>
+              <button type="button" class="band-btn" style="color:#dc2626; border-color:#fca5a5; font-size: 11px; padding: 2px 6px; background:#fef2f2;" onclick="resetCurrentSlideEdit()" title="Kembalikan ke teks asli regulasi">Reset Slide</button>
+            </div>
+          </div>
+          <div id="prompter-bridge-container" contenteditable="false" spellcheck="false" oninput="handleEditInput()" style="margin-bottom: 1.5rem; padding: 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; font-size: 13px; color: #166534; display: none;">
+            <strong>Jembatan Transisi:</strong> <span id="prompter-bridge-text">...</span>
+          </div>
+          <div id="prompter-script-area" contenteditable="false" spellcheck="false" oninput="handleEditInput()">
             <!-- Script / Bullets Injected Here -->
           </div>
-          <div id="prompter-precision-box" style="margin-top: 2rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--outline-variant); border-radius: 6px; font-size: 13px;">
+          <div id="prompter-precision-box" contenteditable="false" spellcheck="false" oninput="handleEditInput()" style="margin-top: 2rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--outline-variant); border-radius: 6px; font-size: 13px;">
             <!-- Precision Note -->
-          </div>
-          <div style="margin-top: 1.5rem; padding: 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; font-size: 13px; color: #166534;">
-            <strong>Jembatan Transisi:</strong> <span id="prompter-bridge-text">...</span>
           </div>
         </div>
 
